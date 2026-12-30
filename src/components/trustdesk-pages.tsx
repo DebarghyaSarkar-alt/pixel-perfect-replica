@@ -1,4 +1,5 @@
 import { useState } from "react";
+import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import {
   ArrowDownRight,
@@ -11,6 +12,7 @@ import {
   CircleHelp,
   Clock3,
   FileCheck2,
+  FileClock,
   FileQuestion,
   FileSearch,
   FileText,
@@ -62,7 +64,7 @@ function SectionHeading({
   eyebrow?: string;
   title: string;
   description: string;
-  action?: React.ReactNode;
+  action?: ReactNode;
 }) {
   return (
     <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
@@ -372,7 +374,7 @@ export function TicketDetailPage({ ticketId }: { ticketId: string }) {
         <aside className="space-y-4">
           <section className="rounded-xl border border-border bg-card p-5 shadow-xs">
             <div className="flex items-center gap-2"><span className="flex size-8 items-center justify-center rounded-lg bg-primary/8 text-primary"><UserRoundCheck className="size-4" aria-hidden="true" /></span><h3 className="text-sm font-semibold text-foreground">Human review</h3></div>
-            <p className="mt-3 text-xs leading-5 text-muted-foreground">{resolved ? "A team lead has recorded the final decision for this sample case." : ticket.confidence === 94 ? "Review the evidence and record your decision. No refund will be issued automatically." : "AI is uncertain. Human review required. Inspect the sources and decide what to do next."}</p>
+            <p className="mt-3 text-xs leading-5 text-muted-foreground">{resolved ? "A team lead has recorded the final decision for this sample case." : ticket.confidence === 94 ? "Review the evidence and record your decision. No refund will be issued automatically." : <><strong className="font-semibold text-warning-foreground">AI is uncertain. Human review required.</strong><span> Inspect the sources and decide what to do next.</span></>}</p>
             {resolved ? <div className="mt-4 rounded-lg border border-success/20 bg-success-soft/60 p-3"><p className="text-xs font-semibold text-success-foreground">{latestDecision?.finalDecision}</p><p className="mt-1 text-[10px] leading-4 text-success-foreground/80">Your decision has been recorded.</p></div> : ticket.id === "refund-1042" ? <Button className="mt-4 w-full" onClick={approveRecommendation}><CheckCircle2 className="size-4" aria-hidden="true" />Approve Recommendation</Button> : ticket.conflict ? <div className="mt-4 space-y-2">
               <Button className="w-full" onClick={() => setDecisionMode("exception")}><CheckCircle2 className="size-4" aria-hidden="true" />Approve Exception</Button>
               <Button variant="outline" className="w-full" onClick={() => setDecisionMode("reject")}><XCircle className="size-4" aria-hidden="true" />Reject Request</Button>

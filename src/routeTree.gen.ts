@@ -10,33 +10,102 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuditLogRouteImport } from './routes/audit-log'
+import { Route as ReviewQueueRouteImport } from './routes/review-queue'
+import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as RefundTicketsIndexRouteImport } from './routes/refund-tickets.index'
+import { Route as RefundTicketsTicketIdRouteImport } from './routes/refund-tickets.$ticketId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuditLogRoute = AuditLogRouteImport.update({
+  id: '/audit-log',
+  path: '/audit-log',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReviewQueueRoute = ReviewQueueRouteImport.update({
+  id: '/review-queue',
+  path: '/review-queue',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RefundTicketsIndexRoute = RefundTicketsIndexRouteImport.update({
+  id: '/refund-tickets/',
+  path: '/refund-tickets/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RefundTicketsTicketIdRoute = RefundTicketsTicketIdRouteImport.update({
+  id: '/refund-tickets/$ticketId',
+  path: '/refund-tickets/$ticketId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/audit-log': typeof AuditLogRoute
+  '/review-queue': typeof ReviewQueueRoute
+  '/settings': typeof SettingsRoute
+  '/refund-tickets/$ticketId': typeof RefundTicketsTicketIdRoute
+  '/refund-tickets/': typeof RefundTicketsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/audit-log': typeof AuditLogRoute
+  '/review-queue': typeof ReviewQueueRoute
+  '/settings': typeof SettingsRoute
+  '/refund-tickets/$ticketId': typeof RefundTicketsTicketIdRoute
+  '/refund-tickets': typeof RefundTicketsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/audit-log': typeof AuditLogRoute
+  '/review-queue': typeof ReviewQueueRoute
+  '/settings': typeof SettingsRoute
+  '/refund-tickets/$ticketId': typeof RefundTicketsTicketIdRoute
+  '/refund-tickets/': typeof RefundTicketsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/audit-log'
+    | '/review-queue'
+    | '/settings'
+    | '/refund-tickets/$ticketId'
+    | '/refund-tickets/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/audit-log'
+    | '/review-queue'
+    | '/settings'
+    | '/refund-tickets/$ticketId'
+    | '/refund-tickets'
+  id:
+    | '__root__'
+    | '/'
+    | '/audit-log'
+    | '/review-queue'
+    | '/settings'
+    | '/refund-tickets/$ticketId'
+    | '/refund-tickets/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuditLogRoute: typeof AuditLogRoute
+  ReviewQueueRoute: typeof ReviewQueueRoute
+  SettingsRoute: typeof SettingsRoute
+  RefundTicketsTicketIdRoute: typeof RefundTicketsTicketIdRoute
+  RefundTicketsIndexRoute: typeof RefundTicketsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +117,51 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/audit-log': {
+      id: '/audit-log'
+      path: '/audit-log'
+      fullPath: '/audit-log'
+      preLoaderRoute: typeof AuditLogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/review-queue': {
+      id: '/review-queue'
+      path: '/review-queue'
+      fullPath: '/review-queue'
+      preLoaderRoute: typeof ReviewQueueRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/refund-tickets/': {
+      id: '/refund-tickets/'
+      path: '/refund-tickets'
+      fullPath: '/refund-tickets/'
+      preLoaderRoute: typeof RefundTicketsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/refund-tickets/$ticketId': {
+      id: '/refund-tickets/$ticketId'
+      path: '/refund-tickets/$ticketId'
+      fullPath: '/refund-tickets/$ticketId'
+      preLoaderRoute: typeof RefundTicketsTicketIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuditLogRoute: AuditLogRoute,
+  ReviewQueueRoute: ReviewQueueRoute,
+  SettingsRoute: SettingsRoute,
+  RefundTicketsTicketIdRoute: RefundTicketsTicketIdRoute,
+  RefundTicketsIndexRoute: RefundTicketsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

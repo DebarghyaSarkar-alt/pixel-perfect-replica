@@ -53,7 +53,7 @@ export function DecisionDialog({ ticket, mode, onClose }: DecisionDialogProps) {
     recordAction(ticket.id, finalDecision, isOverride ? "override" : "decision", reason.trim());
     toast.success("Your decision has been recorded.", {
       description: isOverride
-        ? "AI recommendation overridden by team lead. Approval recorded. No automatic refund has been issued."
+        ? `AI recommendation overridden by team lead. ${finalDecision.toLowerCase().startsWith("approved") ? "Approval recorded." : "Rejection recorded."} No automatic refund has been issued.`
         : "Approval or rejection recorded. No automatic refund has been issued.",
     });
     onClose();

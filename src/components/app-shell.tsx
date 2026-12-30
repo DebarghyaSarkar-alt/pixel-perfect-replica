@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useRouterState } from "@tanstack/react-router";
+import { Link, Outlet, useRouterState } from "@tanstack/react-router";
 import {
   Activity,
   ChevronLeft,
@@ -13,12 +13,12 @@ import {
   Sparkles,
   X,
 } from "lucide-react";
-
 import { Button } from "@/components/ui/button";
 import { OnboardingDialog } from "@/components/onboarding-dialog";
 import { Toaster } from "@/components/ui/sonner";
+import { getDashboardMetrics } from "@/lib/trustdesk-demo";
 import { cn } from "@/lib/utils";
-import { TrustdeskProvider } from "@/lib/trustdesk-context";
+import { TrustdeskProvider, useTrustdesk } from "@/lib/trustdesk-context";
 
 const navigation = [
   { label: "Overview", to: "/", icon: LayoutDashboard },
@@ -30,6 +30,8 @@ const navigation = [
 
 function TrustdeskSidebar() {
   const path = useRouterState({ select: (router) => router.location.pathname });
+  const { state } = useTrustdesk();
+  const pendingReviews = getDashboardMetrics(state).pending;
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -83,7 +85,7 @@ function TrustdeskSidebar() {
               >
                 <item.icon className={cn("size-[17px] shrink-0", active && "text-primary")} aria-hidden="true" />
                 {!collapsed && <span>{item.label}</span>}
-                {!collapsed && item.label === "Review Queue" && <span className="ml-auto rounded-full bg-warning-soft px-2 py-0.5 text-[10px] font-semibold text-warning-foreground">2</span>}
+                {!collapsed && item.label === "Review Queue" && pendingReviews > 0 && <span className="ml-auto rounded-full bg-warning-soft px-2 py-0.5 text-[10px] font-semibold text-warning-foreground">{pendingReviews}</span>}
               </Link>
             );
           })}
