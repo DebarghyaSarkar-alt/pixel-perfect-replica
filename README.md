@@ -2,25 +2,40 @@
 
 **Evidence-backed AI recommendations for customer support teams.**
 
-TrustDesk AI is a prototype AI workflow copilot designed for customer support team leads handling refund requests and escalations.
+TrustDesk AI is a prototype AI workflow copilot designed for Customer Support Team Leads handling refund requests and escalations at mid-sized businesses.
 
-It helps support teams make better decisions by showing the evidence behind AI recommendations, identifying missing or conflicting information, and keeping humans in control of final decisions.
+Its goal is to make AI-assisted support decisions more trustworthy by showing supporting evidence, identifying missing or conflicting information, and keeping humans in control of final decisions.
 
-## Problem
+## Project Links
 
-AI tools can lose users' trust when they:
+- **Live Prototype:** [TrustDesk AI](https://screenshot-story-mimic-52.lovable.app/)
+- **GitHub Repository:** [pixel-perfect-replica](https://github.com/DebarghyaSarkar-alt/pixel-perfect-replica)
+- **Built With:** [Lovable](https://lovable.dev/)
+
+## Problem Statement
+
+AI workflow tools often lose users' trust because they:
+
 - Make confident but inaccurate recommendations.
-- Provide answers without showing supporting evidence.
-- Fail to identify conflicting policy documents.
+- Provide answers without sufficient supporting evidence.
+- Fail to identify conflicting internal policy documents.
 - Require users to manually verify every recommendation.
+- Do not provide a transparent correction and review process.
 
-## Solution
+These problems can reduce the time-saving value of AI and discourage teams from using it consistently.
+
+## Proposed Solution
 
 TrustDesk AI focuses on three core capabilities:
 
-1. **Evidence-backed recommendations:** Shows supporting evidence, policy versions and relevant ticket information.
-2. **Confidence-based human review:** Flags uncertain cases and conflicting sources instead of making unsupported decisions.
-3. **Correction and audit trail:** Records human approvals, rejections and overrides with reasons.
+### 1. Evidence-Backed Recommendations
+Displays supporting evidence, relevant ticket information, policy excerpts, and document versions alongside AI recommendations.
+
+### 2. Confidence-Based Human Review
+Identifies uncertain cases, missing information, and conflicting policy sources. Cases requiring verification are routed for human review instead of receiving unsupported automatic decisions.
+
+### 3. Human Corrections and Audit Trail
+Allows team leads to approve, reject, or override AI recommendations. Records decisions and reasons in an audit log for transparency.
 
 ## Key Features
 
@@ -30,16 +45,16 @@ TrustDesk AI focuses on three core capabilities:
 - Conflicting policy detection
 - Missing-document verification workflow
 - Human review and override
-- Audit log
-- Persistent demo data using localStorage
+- Decision audit log
+- Demo data persistence using localStorage
 
 ## Demo Scenarios
 
-| Scenario | Expected behaviour |
+| Scenario | Expected AI Behaviour |
 |---|---|
-| Eligible refund | Evidence-backed recommendation |
-| Conflicting policies | Human review required |
-| Missing invoice | Request verification |
+| Eligible refund | Provide an evidence-backed recommendation |
+| Conflicting policies | Flag the conflict and require human review |
+| Missing invoice | Identify missing information and request verification |
 
 ## Technology Stack
 
@@ -48,25 +63,55 @@ TrustDesk AI focuses on three core capabilities:
 - Tailwind CSS
 - Lucide Icons
 - localStorage
+- Lovable
+
+## Prototype Workflow
+
+The intended reviewer journey:
+
+1. Open the application.
+2. Explore the refund dashboard.
+3. Select a refund ticket.
+4. Review the AI recommendation and supporting evidence.
+5. Inspect uncertainty or conflicting information.
+6. Approve, reject, or override the recommendation.
+7. View the recorded decision in the audit log.
 
 ## Important Note
 
-This is an internship assignment prototype. AI responses and company policy documents are simulated demo data. The application does not connect to real company systems or issue actual refunds.
+This is an internship assignment prototype. AI responses, policy documents, customer records, and ticket information are simulated demo data.
+
+The application does not connect to real company systems, process actual payments, or issue refunds.
 
 ## Running Locally
 
+Make sure Node.js and npm are installed.
+
 ```bash
-git clone <YOUR_GITHUB_REPOSITORY_URL>
-cd <REPOSITORY_NAME>
+git clone https://github.com/DebarghyaSarkar-alt/pixel-perfect-replica.git
+
+cd pixel-perfect-replica
+
 npm install
+
 npm run dev
 ```
 
-## Project Links
+## Project Documentation
 
-- **Live Demo:** [Add your deployed URL]
-- **GitHub Repository:** [Add your repository URL]
+The following documentation will be maintained in this repository:
 
-## Built For
+- `01_user_research.md` — User interviews, findings, and assumptions invalidated.
+- `02_competitive_teardown.md` — Competitive testing and observations.
+- `03_prd_and_strategy.md` — Product requirements, prioritisation, and failure matrix.
+- `05_metrics_and_experiment.md` — Success metrics, AI guardrails, and experiment criteria.
 
-KIIT 2028 Batch — Product Intern Take-Home Assignment.
+## Screenshots
+
+Prototype and competitive testing screenshots will be maintained in the `screenshots/` directory.
+
+## Assignment
+
+**KIIT 2028 Batch — Product Intern Take-Home Assignment**
+
+Project: TrustDesk AI
